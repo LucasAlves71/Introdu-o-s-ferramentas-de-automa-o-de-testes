@@ -1,0 +1,1236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on win32)" generated="2025-09-30T22:17:52.398579" rpa="false" schemaversion="5">
+<suite id="s1" name="Suite Completa Login" source="C:\Users\lucas\Desktop\testes\login-automation\tests\suite_completa_login.robot">
+<kw name="Log" owner="BuiltIn" type="SETUP">
+<msg time="2025-09-30T22:17:53.255611" level="INFO">Iniciando suite de testes de login</msg>
+<arg>Iniciando suite de testes de login</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-30T22:17:53.255123" elapsed="0.000556"/>
+</kw>
+<test id="s1-t1" name="TC001 - Login Basico Bem Sucedido" line="20">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:17:53.256922" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:17:53.256746" elapsed="5.263677"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:17:58.521169" elapsed="0.077451"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:17:58.600068" elapsed="0.001450"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:17:58.620971" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:17:58.602198" elapsed="0.019046"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:17:53.256520" elapsed="5.365050"/>
+</kw>
+<kw name="Realizar Login" owner="login_resources">
+<kw name="Preencher Campo Usuario" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:17:58.625089" elapsed="0.101127"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:17:58.727207" level="INFO">Typing text 'student' into text field 'id:username'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:17:58.726598" elapsed="0.192802"/>
+</kw>
+<arg>${username}</arg>
+<doc>Preenche o campo de usuário</doc>
+<status status="PASS" start="2025-09-30T22:17:58.624515" elapsed="0.295495"/>
+</kw>
+<kw name="Preencher Campo Senha" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:17:58.921231" elapsed="0.100253"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:17:59.023520" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-09-30T22:17:59.107773" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:17:59.021981" elapsed="0.200967"/>
+</kw>
+<arg>${password}</arg>
+<doc>Preenche o campo de senha</doc>
+<status status="PASS" start="2025-09-30T22:17:58.920646" elapsed="0.302452"/>
+</kw>
+<kw name="Clicar Botao Submit" owner="login_resources">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:17:59.224390" level="INFO">Clicking button 'id:submit'.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:17:59.223930" elapsed="1.010714"/>
+</kw>
+<doc>Clica no botão de submit</doc>
+<status status="PASS" start="2025-09-30T22:17:59.223326" elapsed="1.011661"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Realiza o processo completo de login</doc>
+<status status="PASS" start="2025-09-30T22:17:58.623376" elapsed="1.611801"/>
+</kw>
+<kw name="Verificar Login Bem Sucedido" owner="login_resources">
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>${SUCCESS_URL_PATTERN}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:00.236369" elapsed="0.006962"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:00.249519" level="INFO">Current location contains 'practicetestautomation.com/logged-in-successfully/'.</msg>
+<arg>${SUCCESS_URL_PATTERN}</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:00.244116" elapsed="0.005508"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SUCCESS_MESSAGE}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:00.249822" elapsed="0.136823"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:00.419883" level="INFO">Element 'xpath://strong[contains(text(),'Congratulations')]' is displayed.</msg>
+<arg>${SUCCESS_MESSAGE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:00.387054" elapsed="0.032933"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:00.472042" level="INFO">Element 'xpath://strong[contains(text(),'Congratulations')]' contains text 'Congratulations'.</msg>
+<arg>${SUCCESS_MESSAGE}</arg>
+<arg>${SUCCESS_TEXT}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:00.420142" elapsed="0.052863"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGOUT_BUTTON}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:00.473803" elapsed="0.051018"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:00.566441" level="INFO">Element 'xpath://a[contains(text(),'Log out')]' is displayed.</msg>
+<arg>${LOGOUT_BUTTON}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:00.525494" elapsed="0.041120"/>
+</kw>
+<doc>Verifica se o login foi realizado com sucesso</doc>
+<status status="PASS" start="2025-09-30T22:18:00.235922" elapsed="0.330844"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:00.568373" elapsed="2.197958"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:00.567886" elapsed="2.198625"/>
+</kw>
+<doc>Caso básico: Automatiza um fluxo de login bem-sucedido (usuário válido + senha válida)</doc>
+<tag>basico</tag>
+<tag>positivo</tag>
+<tag>smoke</tag>
+<tag>tc001</tag>
+<status status="PASS" start="2025-09-30T22:17:53.255820" elapsed="9.511443"/>
+</test>
+<test id="s1-t2" name="TC002 - Login Com Usuario e Senha Corretos" line="28">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:02.771652" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:02.771382" elapsed="3.878979"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:18:06.650865" elapsed="0.042727"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:18:06.693922" elapsed="0.000561"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:06.706833" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:06.694799" elapsed="0.012217"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:18:02.771041" elapsed="3.936356"/>
+</kw>
+<kw name="Realizar Login" owner="login_resources">
+<kw name="Preencher Campo Usuario" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:06.709577" elapsed="0.074279"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:06.785060" level="INFO">Typing text 'student' into text field 'id:username'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:06.784351" elapsed="0.246797"/>
+</kw>
+<arg>${username}</arg>
+<doc>Preenche o campo de usuário</doc>
+<status status="PASS" start="2025-09-30T22:18:06.709111" elapsed="0.322435"/>
+</kw>
+<kw name="Preencher Campo Senha" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:07.033571" elapsed="0.121397"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:07.155500" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-09-30T22:18:07.224011" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:07.155205" elapsed="0.227590"/>
+</kw>
+<arg>${password}</arg>
+<doc>Preenche o campo de senha</doc>
+<status status="PASS" start="2025-09-30T22:18:07.032685" elapsed="0.350589"/>
+</kw>
+<kw name="Clicar Botao Submit" owner="login_resources">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:07.385228" level="INFO">Clicking button 'id:submit'.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:07.384958" elapsed="1.063667"/>
+</kw>
+<doc>Clica no botão de submit</doc>
+<status status="PASS" start="2025-09-30T22:18:07.384320" elapsed="1.064551"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Realiza o processo completo de login</doc>
+<status status="PASS" start="2025-09-30T22:18:06.708233" elapsed="1.740745"/>
+</kw>
+<kw name="Verificar Login Bem Sucedido" owner="login_resources">
+<kw name="Wait Until Location Contains" owner="SeleniumLibrary">
+<arg>${SUCCESS_URL_PATTERN}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the current URL contains ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:08.450502" elapsed="0.018758"/>
+</kw>
+<kw name="Location Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:08.484437" level="INFO">Current location contains 'practicetestautomation.com/logged-in-successfully/'.</msg>
+<arg>${SUCCESS_URL_PATTERN}</arg>
+<doc>Verifies that the current URL contains ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:08.469483" elapsed="0.015093"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${SUCCESS_MESSAGE}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:08.484891" elapsed="0.039359"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:08.557534" level="INFO">Element 'xpath://strong[contains(text(),'Congratulations')]' is displayed.</msg>
+<arg>${SUCCESS_MESSAGE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:08.524637" elapsed="0.032989"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:08.596671" level="INFO">Element 'xpath://strong[contains(text(),'Congratulations')]' contains text 'Congratulations'.</msg>
+<arg>${SUCCESS_MESSAGE}</arg>
+<arg>${SUCCESS_TEXT}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:08.557789" elapsed="0.039441"/>
+</kw>
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${LOGOUT_BUTTON}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:08.597562" elapsed="0.051925"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:08.685853" level="INFO">Element 'xpath://a[contains(text(),'Log out')]' is displayed.</msg>
+<arg>${LOGOUT_BUTTON}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:08.649652" elapsed="0.036306"/>
+</kw>
+<doc>Verifica se o login foi realizado com sucesso</doc>
+<status status="PASS" start="2025-09-30T22:18:08.449823" elapsed="0.236238"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:08.687649" elapsed="2.213415"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:08.687258" elapsed="2.214007"/>
+</kw>
+<doc>Classe válida: Usuário correto, senha correta</doc>
+<tag>classe_valida</tag>
+<tag>positivo</tag>
+<tag>tc002</tag>
+<status status="PASS" start="2025-09-30T22:18:02.770103" elapsed="8.131912"/>
+</test>
+<test id="s1-t3" name="TC003 - Login Com Usuario Inexistente" line="36">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:10.905475" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:10.905273" elapsed="3.808542"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:18:14.714372" elapsed="0.117412"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:18:14.832157" elapsed="0.000842"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:14.858789" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:14.834043" elapsed="0.024937"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:18:10.905016" elapsed="3.954354"/>
+</kw>
+<kw name="Realizar Login" owner="login_resources">
+<kw name="Preencher Campo Usuario" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:14.862255" elapsed="0.129890"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:14.992945" level="INFO">Typing text 'incorrectUser' into text field 'id:username'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:14.992549" elapsed="0.309352"/>
+</kw>
+<arg>${username}</arg>
+<doc>Preenche o campo de usuário</doc>
+<status status="PASS" start="2025-09-30T22:18:14.861598" elapsed="0.440611"/>
+</kw>
+<kw name="Preencher Campo Senha" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:15.303315" elapsed="0.068821"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:15.373210" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-09-30T22:18:15.427797" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:15.372616" elapsed="0.119866"/>
+</kw>
+<arg>${password}</arg>
+<doc>Preenche o campo de senha</doc>
+<status status="PASS" start="2025-09-30T22:18:15.302663" elapsed="0.190341"/>
+</kw>
+<kw name="Clicar Botao Submit" owner="login_resources">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:15.494120" level="INFO">Clicking button 'id:submit'.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:15.493841" elapsed="0.183843"/>
+</kw>
+<doc>Clica no botão de submit</doc>
+<status status="PASS" start="2025-09-30T22:18:15.493400" elapsed="0.184902"/>
+</kw>
+<arg>incorrectUser</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Realiza o processo completo de login</doc>
+<status status="PASS" start="2025-09-30T22:18:14.860862" elapsed="0.817734"/>
+</kw>
+<kw name="Verificar Mensagem Usuario Invalido" owner="login_resources">
+<kw name="Verificar Mensagem de Erro" owner="login_resources">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${ERROR_MESSAGE}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:15.682734" elapsed="0.055421"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:15.776233" level="INFO">Element 'id:error' is displayed.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:15.738781" elapsed="0.037629"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:15.821664" level="INFO">Element 'id:error' contains text 'Your username is invalid!'.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<arg>${expected_message}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:15.776874" elapsed="0.044896"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:15.836503" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:15.821948" elapsed="0.014649"/>
+</kw>
+<arg>${INVALID_USERNAME_MSG}</arg>
+<doc>Verifica se a mensagem de erro esperada é exibida</doc>
+<status status="PASS" start="2025-09-30T22:18:15.681610" elapsed="0.155107"/>
+</kw>
+<doc>Verifica a mensagem de usuário inválido</doc>
+<status status="PASS" start="2025-09-30T22:18:15.680415" elapsed="0.156522"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:15.838286" elapsed="2.199192"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:15.837872" elapsed="2.200027"/>
+</kw>
+<doc>Classe inválida: Usuário inexistente</doc>
+<tag>classe_invalida</tag>
+<tag>negativo</tag>
+<tag>tc003</tag>
+<tag>usuario_inexistente</tag>
+<status status="PASS" start="2025-09-30T22:18:10.904239" elapsed="7.134701"/>
+</test>
+<test id="s1-t4" name="TC004 - Login Com Senha Incorreta" line="43">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:18.045720" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:18.044897" elapsed="3.732488"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:18:21.778400" elapsed="0.063921"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:18:21.842850" elapsed="0.000675"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:21.858094" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:21.843852" elapsed="0.014566"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:18:18.044035" elapsed="3.814717"/>
+</kw>
+<kw name="Realizar Login" owner="login_resources">
+<kw name="Preencher Campo Usuario" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:21.861398" elapsed="0.100823"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:21.964002" level="INFO">Typing text 'student' into text field 'id:username'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:21.962693" elapsed="0.122376"/>
+</kw>
+<arg>${username}</arg>
+<doc>Preenche o campo de usuário</doc>
+<status status="PASS" start="2025-09-30T22:18:21.860677" elapsed="0.224701"/>
+</kw>
+<kw name="Preencher Campo Senha" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:22.086211" elapsed="0.071892"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:22.158979" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-09-30T22:18:22.238148" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:22.158370" elapsed="0.276604"/>
+</kw>
+<arg>${password}</arg>
+<doc>Preenche o campo de senha</doc>
+<status status="PASS" start="2025-09-30T22:18:22.085765" elapsed="0.349420"/>
+</kw>
+<kw name="Clicar Botao Submit" owner="login_resources">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:22.436152" level="INFO">Clicking button 'id:submit'.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:22.435841" elapsed="0.225388"/>
+</kw>
+<doc>Clica no botão de submit</doc>
+<status status="PASS" start="2025-09-30T22:18:22.435416" elapsed="0.226165"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>incorrectPassword</arg>
+<doc>Realiza o processo completo de login</doc>
+<status status="PASS" start="2025-09-30T22:18:21.859764" elapsed="0.802055"/>
+</kw>
+<kw name="Verificar Mensagem Senha Invalida" owner="login_resources">
+<kw name="Verificar Mensagem de Erro" owner="login_resources">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${ERROR_MESSAGE}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:22.666058" elapsed="0.057328"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:22.754047" level="INFO">Element 'id:error' is displayed.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:22.723636" elapsed="0.030499"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:22.800328" level="INFO">Element 'id:error' contains text 'Your password is invalid!'.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<arg>${expected_message}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:22.754276" elapsed="0.046158"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:22.815919" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:22.800592" elapsed="0.015401"/>
+</kw>
+<arg>${INVALID_PASSWORD_MSG}</arg>
+<doc>Verifica se a mensagem de erro esperada é exibida</doc>
+<status status="PASS" start="2025-09-30T22:18:22.664966" elapsed="0.151101"/>
+</kw>
+<doc>Verifica a mensagem de senha inválida</doc>
+<status status="PASS" start="2025-09-30T22:18:22.663680" elapsed="0.152438"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:22.817990" elapsed="2.262579"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:22.817093" elapsed="2.263973"/>
+</kw>
+<doc>Classe inválida: Senha incorreta</doc>
+<tag>classe_invalida</tag>
+<tag>negativo</tag>
+<tag>senha_incorreta</tag>
+<tag>tc004</tag>
+<status status="PASS" start="2025-09-30T22:18:18.042427" elapsed="7.039478"/>
+</test>
+<test id="s1-t5" name="TC005 - Login Com Usuario de Um Caractere" line="51">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:25.087228" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:25.086732" elapsed="3.858913"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:18:28.946456" elapsed="0.102199"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:18:29.049290" elapsed="0.001375"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:29.074981" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:29.051316" elapsed="0.023777"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:18:25.085791" elapsed="3.989408"/>
+</kw>
+<kw name="Realizar Login" owner="login_resources">
+<kw name="Preencher Campo Usuario" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:29.078149" elapsed="0.142013"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:29.222275" level="INFO">Typing text 'a' into text field 'id:username'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:29.220805" elapsed="0.222028"/>
+</kw>
+<arg>${username}</arg>
+<doc>Preenche o campo de usuário</doc>
+<status status="PASS" start="2025-09-30T22:18:29.077651" elapsed="0.365613"/>
+</kw>
+<kw name="Preencher Campo Senha" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:29.444668" elapsed="0.090836"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:29.537333" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-09-30T22:18:29.623719" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:29.536117" elapsed="0.287512"/>
+</kw>
+<arg>${password}</arg>
+<doc>Preenche o campo de senha</doc>
+<status status="PASS" start="2025-09-30T22:18:29.443688" elapsed="0.380068"/>
+</kw>
+<kw name="Clicar Botao Submit" owner="login_resources">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:29.824331" level="INFO">Clicking button 'id:submit'.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:29.824166" elapsed="0.261224"/>
+</kw>
+<doc>Clica no botão de submit</doc>
+<status status="PASS" start="2025-09-30T22:18:29.823941" elapsed="0.261917"/>
+</kw>
+<arg>a</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Realiza o processo completo de login</doc>
+<status status="PASS" start="2025-09-30T22:18:29.076489" elapsed="1.009516"/>
+</kw>
+<kw name="Verificar Mensagem Usuario Invalido" owner="login_resources">
+<kw name="Verificar Mensagem de Erro" owner="login_resources">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${ERROR_MESSAGE}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:30.090448" elapsed="0.058477"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:30.193570" level="INFO">Element 'id:error' is displayed.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:30.149313" elapsed="0.044416"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:30.246355" level="INFO">Element 'id:error' contains text 'Your username is invalid!'.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<arg>${expected_message}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:30.194082" elapsed="0.053163"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:30.266702" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:30.247506" elapsed="0.019418"/>
+</kw>
+<arg>${INVALID_USERNAME_MSG}</arg>
+<doc>Verifica se a mensagem de erro esperada é exibida</doc>
+<status status="PASS" start="2025-09-30T22:18:30.089488" elapsed="0.177637"/>
+</kw>
+<doc>Verifica a mensagem de usuário inválido</doc>
+<status status="PASS" start="2025-09-30T22:18:30.087492" elapsed="0.179754"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:30.268959" elapsed="2.217635"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:30.268186" elapsed="2.218891"/>
+</kw>
+<doc>Valor limite: Usuário com apenas 1 caractere</doc>
+<tag>negativo</tag>
+<tag>tc005</tag>
+<tag>usuario_um_caractere</tag>
+<tag>valor_limite</tag>
+<status status="PASS" start="2025-09-30T22:18:25.084553" elapsed="7.403320"/>
+</test>
+<test id="s1-t6" name="TC006 - Login Com Usuario Vazio" line="58">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:32.495081" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:32.493616" elapsed="3.717897"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:18:36.211880" elapsed="0.097486"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:18:36.310048" elapsed="0.001387"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:36.331405" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:36.312257" elapsed="0.019336"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:18:32.492975" elapsed="3.838822"/>
+</kw>
+<kw name="Realizar Login" owner="login_resources">
+<kw name="Preencher Campo Usuario" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:36.335617" elapsed="0.133928"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:36.470337" level="INFO">Typing text '' into text field 'id:username'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:36.469957" elapsed="0.228421"/>
+</kw>
+<arg>${username}</arg>
+<doc>Preenche o campo de usuário</doc>
+<status status="PASS" start="2025-09-30T22:18:36.335021" elapsed="0.363495"/>
+</kw>
+<kw name="Preencher Campo Senha" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:36.699167" elapsed="0.091728"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:36.792025" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-09-30T22:18:36.871226" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:36.791286" elapsed="0.231925"/>
+</kw>
+<arg>${password}</arg>
+<doc>Preenche o campo de senha</doc>
+<status status="PASS" start="2025-09-30T22:18:36.698719" elapsed="0.324835"/>
+</kw>
+<kw name="Clicar Botao Submit" owner="login_resources">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:37.025055" level="INFO">Clicking button 'id:submit'.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:37.024471" elapsed="0.160150"/>
+</kw>
+<doc>Clica no botão de submit</doc>
+<status status="PASS" start="2025-09-30T22:18:37.023909" elapsed="0.160983"/>
+</kw>
+<arg>${EMPTY}</arg>
+<arg>${VALID_PASSWORD}</arg>
+<doc>Realiza o processo completo de login</doc>
+<status status="PASS" start="2025-09-30T22:18:36.333435" elapsed="0.851605"/>
+</kw>
+<kw name="Verificar Mensagem Usuario Invalido" owner="login_resources">
+<kw name="Verificar Mensagem de Erro" owner="login_resources">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${ERROR_MESSAGE}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:37.187210" elapsed="0.024731"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:37.228927" level="INFO">Element 'id:error' is displayed.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:37.212261" elapsed="0.017137"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:37.253196" level="INFO">Element 'id:error' contains text 'Your username is invalid!'.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<arg>${expected_message}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:37.229654" elapsed="0.023746"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:37.263931" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:37.253940" elapsed="0.010409"/>
+</kw>
+<arg>${INVALID_USERNAME_MSG}</arg>
+<doc>Verifica se a mensagem de erro esperada é exibida</doc>
+<status status="PASS" start="2025-09-30T22:18:37.186828" elapsed="0.077657"/>
+</kw>
+<doc>Verifica a mensagem de usuário inválido</doc>
+<status status="PASS" start="2025-09-30T22:18:37.186244" elapsed="0.078339"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:37.265659" elapsed="2.211322"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:37.265276" elapsed="2.212128"/>
+</kw>
+<doc>Valor limite: Usuário vazio</doc>
+<tag>negativo</tag>
+<tag>tc006</tag>
+<tag>usuario_vazio</tag>
+<tag>valor_limite</tag>
+<status status="PASS" start="2025-09-30T22:18:32.491450" elapsed="6.986896"/>
+</test>
+<test id="s1-t7" name="TC007 - Login Com Senha Vazia" line="65">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:39.485764" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:39.485010" elapsed="4.179499"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:18:43.664862" elapsed="0.037119"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:18:43.702383" elapsed="0.000644"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:43.712028" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:43.703370" elapsed="0.008952"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:18:39.484253" elapsed="4.228423"/>
+</kw>
+<kw name="Realizar Login" owner="login_resources">
+<kw name="Preencher Campo Usuario" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:43.715053" elapsed="0.076184"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:43.792373" level="INFO">Typing text 'student' into text field 'id:username'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:43.791651" elapsed="0.260757"/>
+</kw>
+<arg>${username}</arg>
+<doc>Preenche o campo de usuário</doc>
+<status status="PASS" start="2025-09-30T22:18:43.714658" elapsed="0.337946"/>
+</kw>
+<kw name="Preencher Campo Senha" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:44.053133" elapsed="0.089901"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:44.143552" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-09-30T22:18:44.213421" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:44.143261" elapsed="0.187356"/>
+</kw>
+<arg>${password}</arg>
+<doc>Preenche o campo de senha</doc>
+<status status="PASS" start="2025-09-30T22:18:44.052835" elapsed="0.277996"/>
+</kw>
+<kw name="Clicar Botao Submit" owner="login_resources">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:44.331725" level="INFO">Clicking button 'id:submit'.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:44.331313" elapsed="0.300071"/>
+</kw>
+<doc>Clica no botão de submit</doc>
+<status status="PASS" start="2025-09-30T22:18:44.331019" elapsed="0.300792"/>
+</kw>
+<arg>${VALID_USERNAME}</arg>
+<arg>${EMPTY}</arg>
+<doc>Realiza o processo completo de login</doc>
+<status status="PASS" start="2025-09-30T22:18:43.713488" elapsed="0.918556"/>
+</kw>
+<kw name="Verificar Mensagem Senha Invalida" owner="login_resources">
+<kw name="Verificar Mensagem de Erro" owner="login_resources">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${ERROR_MESSAGE}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:44.634117" elapsed="0.050855"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:44.718642" level="INFO">Element 'id:error' is displayed.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:44.685228" elapsed="0.033515"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:44.758197" level="INFO">Element 'id:error' contains text 'Your password is invalid!'.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<arg>${expected_message}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:44.718907" elapsed="0.039448"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:44.767425" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:44.758542" elapsed="0.008974"/>
+</kw>
+<arg>${INVALID_PASSWORD_MSG}</arg>
+<doc>Verifica se a mensagem de erro esperada é exibida</doc>
+<status status="PASS" start="2025-09-30T22:18:44.633767" elapsed="0.133847"/>
+</kw>
+<doc>Verifica a mensagem de senha inválida</doc>
+<status status="PASS" start="2025-09-30T22:18:44.633025" elapsed="0.134667"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:44.768879" elapsed="2.230372"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:44.768236" elapsed="2.231333"/>
+</kw>
+<doc>Valor limite: Senha vazia</doc>
+<tag>negativo</tag>
+<tag>senha_vazia</tag>
+<tag>tc007</tag>
+<tag>valor_limite</tag>
+<status status="PASS" start="2025-09-30T22:18:39.482105" elapsed="7.518291"/>
+</test>
+<test id="s1-t8" name="TC008 - Login Com Usuario e Senha Vazios" line="72">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:47.006702" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:47.006293" elapsed="3.523127"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:18:50.529918" elapsed="0.108828"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:18:50.639330" elapsed="0.000880"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:50.671458" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:50.640613" elapsed="0.031169"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:18:47.005637" elapsed="3.666293"/>
+</kw>
+<kw name="Realizar Login" owner="login_resources">
+<kw name="Preencher Campo Usuario" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${USERNAME_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:50.678085" elapsed="0.142068"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:50.821085" level="INFO">Typing text '' into text field 'id:username'.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<arg>${username}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:50.820394" elapsed="0.222592"/>
+</kw>
+<arg>${username}</arg>
+<doc>Preenche o campo de usuário</doc>
+<status status="PASS" start="2025-09-30T22:18:50.677290" elapsed="0.365843"/>
+</kw>
+<kw name="Preencher Campo Senha" owner="login_resources">
+<kw name="Clear Element Text" owner="SeleniumLibrary">
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Clears the value of the text-input-element identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:51.044043" elapsed="0.094859"/>
+</kw>
+<kw name="Input Password" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:51.139569" level="INFO">Typing password into text field 'id:password'.</msg>
+<msg time="2025-09-30T22:18:51.227582" level="INFO">Temporally setting log level to: NONE</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<arg>${password}</arg>
+<doc>Types the given password into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:51.139271" elapsed="0.219354"/>
+</kw>
+<arg>${password}</arg>
+<doc>Preenche o campo de senha</doc>
+<status status="PASS" start="2025-09-30T22:18:51.043357" elapsed="0.316235"/>
+</kw>
+<kw name="Clicar Botao Submit" owner="login_resources">
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:51.361499" level="INFO">Clicking button 'id:submit'.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-09-30T22:18:51.360747" elapsed="0.275870"/>
+</kw>
+<doc>Clica no botão de submit</doc>
+<status status="PASS" start="2025-09-30T22:18:51.360304" elapsed="0.276663"/>
+</kw>
+<arg>${EMPTY}</arg>
+<arg>${EMPTY}</arg>
+<doc>Realiza o processo completo de login</doc>
+<status status="PASS" start="2025-09-30T22:18:50.673197" elapsed="0.964085"/>
+</kw>
+<kw name="Verificar Mensagem Usuario Invalido" owner="login_resources">
+<kw name="Verificar Mensagem de Erro" owner="login_resources">
+<kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
+<arg>${ERROR_MESSAGE}</arg>
+<arg>timeout=10</arg>
+<doc>Waits until the element ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:51.640880" elapsed="0.059229"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:51.743111" level="INFO">Element 'id:error' is displayed.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:51.700962" elapsed="0.042499"/>
+</kw>
+<kw name="Element Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:51.797942" level="INFO">Element 'id:error' contains text 'Your username is invalid!'.</msg>
+<arg>${ERROR_MESSAGE}</arg>
+<arg>${expected_message}</arg>
+<doc>Verifies that element ``locator`` contains text ``expected``.</doc>
+<status status="PASS" start="2025-09-30T22:18:51.743970" elapsed="0.054223"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:51.815352" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:51.798682" elapsed="0.016945"/>
+</kw>
+<arg>${INVALID_USERNAME_MSG}</arg>
+<doc>Verifica se a mensagem de erro esperada é exibida</doc>
+<status status="PASS" start="2025-09-30T22:18:51.640281" elapsed="0.175577"/>
+</kw>
+<doc>Verifica a mensagem de usuário inválido</doc>
+<status status="PASS" start="2025-09-30T22:18:51.639280" elapsed="0.176684"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:51.817790" elapsed="2.228545"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:51.817182" elapsed="2.229563"/>
+</kw>
+<doc>Valor limite: Ambos os campos vazios</doc>
+<tag>campos_vazios</tag>
+<tag>negativo</tag>
+<tag>tc008</tag>
+<tag>valor_limite</tag>
+<status status="PASS" start="2025-09-30T22:18:47.003824" elapsed="7.043751"/>
+</test>
+<test id="s1-t9" name="TC009 - Verificacao Elementos da Pagina de Login" line="80">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:54.054533" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:54.054055" elapsed="3.917920"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:18:57.972383" elapsed="0.099133"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:18:58.071800" elapsed="0.000402"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:58.088541" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:18:58.072358" elapsed="0.016495"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:18:54.053366" elapsed="4.035641"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:58.147327" level="INFO">Element 'id:username' is displayed.</msg>
+<arg>${USERNAME_FIELD}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:58.090433" elapsed="0.057013"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:58.203545" level="INFO">Element 'id:password' is displayed.</msg>
+<arg>${PASSWORD_FIELD}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:58.149247" elapsed="0.054557"/>
+</kw>
+<kw name="Element Should Be Visible" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:58.247099" level="INFO">Element 'id:submit' is displayed.</msg>
+<arg>${SUBMIT_BUTTON}</arg>
+<doc>Verifies that the element identified by ``locator`` is visible.</doc>
+<status status="PASS" start="2025-09-30T22:18:58.204860" elapsed="0.042363"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:58.270486" level="INFO">Current page contains text 'Username'.</msg>
+<arg>Username</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-09-30T22:18:58.247736" elapsed="0.022911"/>
+</kw>
+<kw name="Page Should Contain" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:18:58.299134" level="INFO">Current page contains text 'Password'.</msg>
+<arg>Password</arg>
+<doc>Verifies that current page contains ``text``.</doc>
+<status status="PASS" start="2025-09-30T22:18:58.271257" elapsed="0.028127"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:18:58.300750" elapsed="2.194740"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:18:58.300145" elapsed="2.195675"/>
+</kw>
+<doc>Verifica se todos os elementos necessários estão presentes na página de login</doc>
+<tag>elementos</tag>
+<tag>funcional</tag>
+<tag>tc009</tag>
+<status status="PASS" start="2025-09-30T22:18:54.051177" elapsed="6.445335"/>
+</test>
+<test id="s1-t10" name="TC010 - Verificacao URL e Titulo da Pagina" line="90">
+<kw name="Abrir Browser e Navegar Para Login" owner="login_resources" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:19:00.501406" level="INFO">Opening browser 'Chrome' to base url 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:19:00.501112" elapsed="3.958521"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-09-30T22:19:04.460410" elapsed="0.104327"/>
+</kw>
+<kw name="Set Selenium Speed" owner="SeleniumLibrary">
+<arg>${DELAY}</arg>
+<doc>Sets the delay that is waited after each Selenium command.</doc>
+<status status="PASS" start="2025-09-30T22:19:04.565516" elapsed="0.000646"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:19:04.588469" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:19:04.566320" elapsed="0.022339"/>
+</kw>
+<doc>Abre o browser e navega para a página de login</doc>
+<status status="PASS" start="2025-09-30T22:19:00.500732" elapsed="4.088170"/>
+</kw>
+<kw name="Location Should Be" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:19:04.610140" level="INFO">Current location is 'https://practicetestautomation.com/practice-test-login/'.</msg>
+<arg>${LOGIN_URL}</arg>
+<doc>Verifies that the current URL is exactly ``url``.</doc>
+<status status="PASS" start="2025-09-30T22:19:04.589815" elapsed="0.020853"/>
+</kw>
+<kw name="Get Title" owner="SeleniumLibrary">
+<msg time="2025-09-30T22:19:04.629818" level="INFO">${title} = Test Login | Practice Test Automation</msg>
+<var>${title}</var>
+<doc>Returns the title of the current page.</doc>
+<status status="PASS" start="2025-09-30T22:19:04.612288" elapsed="0.017649"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${title}</arg>
+<arg>Test</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2025-09-30T22:19:04.631127" elapsed="0.001163"/>
+</kw>
+<kw name="Fechar Browser" owner="login_resources" type="TEARDOWN">
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="PASS" start="2025-09-30T22:19:04.634077" elapsed="2.230117"/>
+</kw>
+<doc>Fecha o browser</doc>
+<status status="PASS" start="2025-09-30T22:19:04.633367" elapsed="2.231183"/>
+</kw>
+<doc>Verifica URL e título da página de login</doc>
+<tag>funcional</tag>
+<tag>navegacao</tag>
+<tag>tc010</tag>
+<status status="PASS" start="2025-09-30T22:19:00.499641" elapsed="6.365909"/>
+</test>
+<kw name="Log" owner="BuiltIn" type="TEARDOWN">
+<msg time="2025-09-30T22:19:06.870096" level="INFO">Suite de testes de login finalizada</msg>
+<arg>Suite de testes de login finalizada</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-09-30T22:19:06.869742" elapsed="0.000489"/>
+</kw>
+<doc>Suite completa de testes de login para o site Practice Test Automation
+
+Esta suite inclui todos os casos de teste solicitados:
+- Caso básico (login bem-sucedido)
+- Classes válidas (usuário e senha corretos)
+- Classes inválidas (usuário inexistente, senha incorreta)
+- Valores limite (usuário com 1 caractere, campos vazios)
+
+Site testado: https://practicetestautomation.com/practice-test-login/</doc>
+<status status="PASS" start="2025-09-30T22:17:52.400937" elapsed="74.469432"/>
+</suite>
+<statistics>
+<total>
+<stat pass="10" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">basico</stat>
+<stat pass="1" fail="0" skip="0">campos_vazios</stat>
+<stat pass="2" fail="0" skip="0">classe_invalida</stat>
+<stat pass="1" fail="0" skip="0">classe_valida</stat>
+<stat pass="1" fail="0" skip="0">elementos</stat>
+<stat pass="2" fail="0" skip="0">funcional</stat>
+<stat pass="1" fail="0" skip="0">navegacao</stat>
+<stat pass="6" fail="0" skip="0">negativo</stat>
+<stat pass="2" fail="0" skip="0">positivo</stat>
+<stat pass="1" fail="0" skip="0">senha_incorreta</stat>
+<stat pass="1" fail="0" skip="0">senha_vazia</stat>
+<stat pass="1" fail="0" skip="0">smoke</stat>
+<stat pass="1" fail="0" skip="0">tc001</stat>
+<stat pass="1" fail="0" skip="0">tc002</stat>
+<stat pass="1" fail="0" skip="0">tc003</stat>
+<stat pass="1" fail="0" skip="0">tc004</stat>
+<stat pass="1" fail="0" skip="0">tc005</stat>
+<stat pass="1" fail="0" skip="0">tc006</stat>
+<stat pass="1" fail="0" skip="0">tc007</stat>
+<stat pass="1" fail="0" skip="0">tc008</stat>
+<stat pass="1" fail="0" skip="0">tc009</stat>
+<stat pass="1" fail="0" skip="0">tc010</stat>
+<stat pass="1" fail="0" skip="0">usuario_inexistente</stat>
+<stat pass="1" fail="0" skip="0">usuario_um_caractere</stat>
+<stat pass="1" fail="0" skip="0">usuario_vazio</stat>
+<stat pass="4" fail="0" skip="0">valor_limite</stat>
+</tag>
+<suite>
+<stat name="Suite Completa Login" id="s1" pass="10" fail="0" skip="0">Suite Completa Login</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

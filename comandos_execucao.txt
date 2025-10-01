@@ -1,0 +1,46 @@
+# Arquivo de configuração para execução dos testes Robot Framework
+
+# COMANDOS PRINCIPAIS (usando robot diretamente)
+# Executar todos os testes
+robot tests/
+
+# Executar apenas testes positivos
+robot --include positivo tests/
+
+# Executar apenas testes negativos  
+robot --include negativo tests/
+
+# Executar apenas o caso básico
+robot --include basico tests/
+
+# Executar testes de classes válidas
+robot --include classe_valida tests/
+
+# Executar testes de classes inválidas
+robot --include classe_invalida tests/
+
+# Executar testes de valores limite
+robot --include valor_limite tests/
+
+# Executar suite completa com relatório detalhado
+robot --outputdir results --reporttitle "Teste de Login - Practice Test Automation" tests/suite_completa_login.robot
+
+# Executar em modo headless (sem interface gráfica)
+robot --variable BROWSER:headlesschrome tests/
+
+# Executar com diferentes navegadores
+robot --variable BROWSER:firefox tests/
+robot --variable BROWSER:edge tests/
+
+# COMANDOS ALTERNATIVOS (caso robot não esteja no PATH, usar py -m robot)
+# Executar todos os testes
+py -m robot tests/
+
+# Executar apenas testes positivos
+py -m robot --include positivo tests/
+
+# Executar apenas testes negativos  
+py -m robot --include negativo tests/
+
+# Executar suite completa
+py -m robot tests/suite_completa_login.robot
