@@ -2,13 +2,13 @@
 
 Este projeto contém uma suite completa de testes automatizados para o site de prática de login usando Robot Framework e SeleniumLibrary.
 
-## 🎯 Site Testado
+##  Site Testado
 - **URL**: https://practicetestautomation.com/practice-test-login/
 - **Credenciais válidas**: 
   - Usuário: `student`
   - Senha: `Password123`
 
-## 📁 Estrutura do Projeto
+##  Estrutura do Projeto
 ```
 login-automation/
 ├── tests/                           # Arquivos de teste
