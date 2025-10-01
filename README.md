@@ -26,21 +26,10 @@ login-automation/
 └── README.md                       # Esta documentação
 ```
 
-## 🔧 Pré-requisitos
 
-1. **Python 3.7+** instalado com pip
-2. **Chrome** ou **Firefox** browser instalado
-3. **ChromeDriver** ou **GeckoDriver** (instalado automaticamente via webdriver-manager)
+## Instalação
 
-## ⚙️ Instalação
-
-### Opção 1: Instalação Automática (Recomendada)
-```powershell
-# Execute no PowerShell (como administrador recomendado)
-.\setup.ps1
-```
-
-### Opção 2: Instalação Manual
+### Instalação Manual
 ```bash
 # 1. Instalar dependências
 py -m pip install -r requirements.txt
@@ -51,7 +40,7 @@ robot --version
 py -m robot --version
 ```
 
-## 🚀 Execução dos Testes
+##  Execução dos Testes
 
 ### Comandos Básicos
 ```bash
@@ -65,122 +54,28 @@ robot tests/suite_completa_login.robot
 robot tests/01_caso_basico.robot
 ```
 
-### Execução por Tags
-```bash
-# Apenas testes positivos
-robot --include positivo tests/
+##  Casos de Teste Implementados
 
-# Apenas testes negativos
-robot --include negativo tests/
-
-# Apenas casos básicos
-robot --include basico tests/
-
-# Apenas valores limite
-robot --include valor_limite tests/
-```
-
-### Execução com Relatórios Customizados
-```bash
-# Com diretório de saída personalizado
-robot --outputdir results --reporttitle "Teste Login" tests/suite_completa_login.robot
-
-# Modo headless (sem interface gráfica)
-robot --variable BROWSER:headlesschrome tests/
-```
-
-## 📋 Casos de Teste Implementados
-
-### 🟢 Caso Básico (TC001)
+###  Caso Básico (TC001)
 - **TC001**: Login bem-sucedido com credenciais válidas
 - **Verificações**: URL de sucesso, mensagem de congratulações, botão logout
 
-### 🟢 Classes Válidas (TC002)
+###  Classes Válidas (TC002)
 - **TC002**: Usuário correto + senha correta
 - **Verificações**: Login realizado com sucesso
 
-### 🔴 Classes Inválidas (TC003-TC004)
+###  Classes Inválidas (TC003-TC004)
 - **TC003**: Usuário inexistente
 - **TC004**: Senha incorreta
 - **Verificações**: Mensagens de erro apropriadas
 
-### ⚠️ Valores Limite (TC005-TC008)
+###  Valores Limite (TC005-TC008)
 - **TC005**: Usuário com apenas 1 caractere
 - **TC006**: Usuário vazio
 - **TC007**: Senha vazia
 - **TC008**: Ambos os campos vazios
 - **Verificações**: Mensagens de erro para cada cenário
 
-### 🔍 Casos Adicionais (TC009-TC010)
+###  Casos Adicionais (TC009-TC010)
 - **TC009**: Verificação de elementos da página
 - **TC010**: Verificação de URL e título
-
-## ✅ Verificações Implementadas
-
-### Para Entradas Válidas:
-- ✓ Redirecionamento para página de sucesso
-- ✓ URL contém `logged-in-successfully`
-- ✓ Mensagem "Congratulations" visível
-- ✓ Botão "Log out" presente
-
-### Para Entradas Inválidas:
-- ✓ Permanece na página de login
-- ✓ Mensagem de erro específica exibida:
-  - "Your username is invalid!" para usuário inválido
-  - "Your password is invalid!" para senha inválida
-- ✓ URL permanece inalterada
-
-## 📊 Relatórios
-
-Após a execução, os seguintes arquivos são gerados:
-- `output.xml`: Dados detalhados da execução
-- `log.html`: Log detalhado com capturas de tela
-- `report.html`: Resumo executivo dos resultados
-
-## 🏷️ Tags Utilizadas
-
-- `basico`: Casos básicos de teste
-- `positivo`: Testes com resultado esperado de sucesso
-- `negativo`: Testes com resultado esperado de erro
-- `classe_valida`: Testes de partição de equivalência válida
-- `classe_invalida`: Testes de partição de equivalência inválida
-- `valor_limite`: Testes de análise de valor limite
-- `smoke`: Testes críticos básicos
-
-## 🔧 Configurações Avançadas
-
-### Diferentes Browsers
-```bash
-robot --variable BROWSER:firefox tests/
-robot --variable BROWSER:edge tests/
-robot --variable BROWSER:headlesschrome tests/
-```
-
-### Timeouts Customizados
-```bash
-robot --variable TIMEOUT_PADRAO:15 tests/
-```
-
-## 🐛 Solução de Problemas
-
-### Python não encontrado
-- Instale Python: https://www.python.org/downloads/
-- Marque "Add Python to PATH" durante instalação
-
-### Robot Framework não encontrado
-```bash
-py -m pip install --upgrade robotframework
-```
-
-### Problemas com WebDriver
-```bash
-py -m pip install --upgrade webdriver-manager
-```
-
-## 📝 Notas Técnicas
-
-- **Framework**: Robot Framework 6.1.1
-- **Biblioteca Web**: SeleniumLibrary 6.2.0
-- **Gerenciamento WebDriver**: webdriver-manager 4.0.1
-- **Padrão de Design**: Page Object Model com Keywords
-- **Técnicas de Teste**: Particionamento de Equivalência e Análise de Valor Limite
